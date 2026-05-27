@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="reporte_asistencia" pageWidth="595" pageHeight="842" columnWidth="535"
+              leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="a912250d-a7e8-47c7-aad0-405d0c9d1003">
+    <style name="ReportTitle" fontName="SansSerif" fontSize="16" isBold="true" forecolor="#1F2937" pdfFontName="Helvetica-Bold"/>
+    <style name="TableHeader" mode="Opaque" backcolor="#7C3AED" forecolor="#FFFFFF" fontName="SansSerif" fontSize="9" isBold="true" hAlign="Center" vAlign="Middle" pdfFontName="Helvetica-Bold"/>
+    <style name="TableCell" fontName="SansSerif" fontSize="9" forecolor="#111827" pdfFontName="Helvetica"/>
+    <parameter name="CEDULA" class="java.lang.String"/>
+    <parameter name="FECHA" class="java.lang.String"/>
+
+    <field name="fecha" class="java.lang.String"/>
+    <field name="horaEntrada" class="java.lang.String"/>
+    <field name="horaSalida" class="java.lang.String"/>
+
+    <title>
+        <band height="38">
+            <staticText>
+                <reportElement x="0" y="0" width="535" height="22"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Reporte de Asistencia por Fecha]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="22" width="535" height="14"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA["Cédula: " + $P{CEDULA} + "   |   Fecha: " + $P{FECHA}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <pageHeader>
+        <band height="18">
+            <line>
+                <reportElement x="0" y="16" width="535" height="1" forecolor="#CBD5E1"/>
+            </line>
+        </band>
+    </pageHeader>
+
+    <columnHeader>
+        <band height="22">
+            <staticText>
+                <reportElement style="TableHeader" x="0" y="0" width="180" height="22"/>
+                <text><![CDATA[Fecha]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="180" y="0" width="180" height="22"/>
+                <text><![CDATA[Entrada]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="360" y="0" width="175" height="22"/>
+                <text><![CDATA[Salida]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement style="TableCell" x="0" y="0" width="180" height="20"/>
+                <textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="TableCell" x="180" y="0" width="180" height="20"/>
+                <textFieldExpression><![CDATA[$F{horaEntrada}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="TableCell" x="360" y="0" width="175" height="20"/>
+                <textFieldExpression><![CDATA[$F{horaSalida}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+</jasperReport>

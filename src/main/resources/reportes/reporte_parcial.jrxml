@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="reporte_parcial" pageWidth="595" pageHeight="842" columnWidth="535"
+              leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="e4f15d22-0cc4-4a66-8b13-087f5f3c1002">
+    <style name="ReportTitle" fontName="SansSerif" fontSize="16" isBold="true" forecolor="#1F2937" pdfFontName="Helvetica-Bold"/>
+    <style name="ReportSubTitle" fontName="SansSerif" fontSize="10" forecolor="#4B5563" pdfFontName="Helvetica"/>
+    <style name="TableHeader" mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" fontName="SansSerif" fontSize="9" isBold="true" hAlign="Center" vAlign="Middle" pdfFontName="Helvetica-Bold"/>
+    <style name="TableCell" fontName="SansSerif" fontSize="9" forecolor="#111827" pdfFontName="Helvetica"/>
+    <style name="SummaryLabel" fontName="SansSerif" fontSize="10" isBold="true" forecolor="#111827" pdfFontName="Helvetica-Bold"/>
+    <style name="SummaryValue" fontName="SansSerif" fontSize="10" forecolor="#0F172A" pdfFontName="Helvetica"/>
+    <parameter name="CEDULA" class="java.lang.String"/>
+    <parameter name="MES_ANIO" class="java.lang.String"/>
+    <parameter name="HORAS_TOTALES" class="java.math.BigDecimal"/>
+    <parameter name="SUELDO_BRUTO" class="java.math.BigDecimal"/>
+    <parameter name="TOTAL_DESCUENTOS" class="java.math.BigDecimal"/>
+    <parameter name="SUELDO_NETO" class="java.math.BigDecimal"/>
+
+    <field name="fecha" class="java.lang.String"/>
+    <field name="horasTrabajadas" class="java.math.BigDecimal"/>
+    <field name="descuento" class="java.math.BigDecimal"/>
+
+    <title>
+        <band height="38">
+            <staticText>
+                <reportElement x="0" y="0" width="535" height="22"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Reporte Empleado Tiempo Parcial]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="22" width="535" height="14"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA["Cédula: " + $P{CEDULA} + "   |   Período: " + $P{MES_ANIO}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <pageHeader>
+        <band height="18">
+            <line>
+                <reportElement x="0" y="16" width="535" height="1" forecolor="#CBD5E1"/>
+            </line>
+        </band>
+    </pageHeader>
+
+    <columnHeader>
+        <band height="22">
+            <staticText>
+                <reportElement style="TableHeader" x="0" y="0" width="180" height="22"/>
+                <text><![CDATA[Fecha]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="180" y="0" width="180" height="22"/>
+                <text><![CDATA[Horas]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="360" y="0" width="175" height="22"/>
+                <text><![CDATA[Descuento]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement style="TableCell" x="0" y="0" width="180" height="20"/>
+                <textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#0.00">
+                <reportElement style="TableCell" x="180" y="0" width="180" height="20"/>
+                <textFieldExpression><![CDATA[$F{horasTrabajadas}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#0.00">
+                <reportElement style="TableCell" x="360" y="0" width="175" height="20"/>
+                <textFieldExpression><![CDATA[$F{descuento}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="86">
+            <line>
+                <reportElement x="0" y="0" width="535" height="1" forecolor="#CBD5E1"/>
+            </line>
+            <textField>
+                <reportElement style="SummaryLabel" x="0" y="10" width="180" height="16"/>
+                <textFieldExpression><![CDATA["Horas totales:"]]></textFieldExpression>
+            </textField>
+            <textField pattern="#0.00">
+                <reportElement style="SummaryValue" x="180" y="10" width="120" height="16"/>
+                <textFieldExpression><![CDATA[$P{HORAS_TOTALES}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="SummaryLabel" x="0" y="28" width="180" height="16"/>
+                <textFieldExpression><![CDATA["Sueldo bruto:"]]></textFieldExpression>
+            </textField>
+            <textField pattern="#0.00">
+                <reportElement style="SummaryValue" x="180" y="28" width="120" height="16"/>
+                <textFieldExpression><![CDATA[$P{SUELDO_BRUTO}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="SummaryLabel" x="0" y="46" width="180" height="16"/>
+                <textFieldExpression><![CDATA["Total descuentos:"]]></textFieldExpression>
+            </textField>
+            <textField pattern="#0.00">
+                <reportElement style="SummaryValue" x="180" y="46" width="120" height="16"/>
+                <textFieldExpression><![CDATA[$P{TOTAL_DESCUENTOS}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="SummaryLabel" x="0" y="64" width="180" height="16"/>
+                <textFieldExpression><![CDATA["Sueldo neto:"]]></textFieldExpression>
+            </textField>
+            <textField pattern="#0.00">
+                <reportElement style="SummaryValue" x="180" y="64" width="120" height="16"/>
+                <textFieldExpression><![CDATA[$P{SUELDO_NETO}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>
